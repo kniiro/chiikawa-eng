@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- iPhoneアプリ設定 -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -99,7 +100,7 @@
     <!-- 👑 ゴール演出モーダル -->
     <div id="goal-overlay" class="overlay-full hidden">
         <h1 class="overlay-msg" style="font-size:40px;">👑 ゴール 👑<br>おめでとう！！</h1>
-        <p style="font-weight:bold; font-size:18px;">みおりちゃんは<br>えいごマスターだね！</p>
+        <p style="font-weight:bold; font-size:18px;">きみは<br>えいごマスターだね！</p>
         <div class="goal-container">
             <div class="goal-icon char-image-box img-chiikawa"></div>
             <div class="goal-icon char-image-box img-usagi"></div>
@@ -202,14 +203,14 @@
 
         // --- データ読み込み＆保存 ---
         function loadData() {
-            const saved = localStorage.getItem('mioriSugorokuStats');
+            let saved = localStorage.getItem('engSugorokuStats'); if (!saved) { const legacy = localStorage.getItem(atob('bWlvcmlTdWdvcm9rdVN0YXRz')); if (legacy) { localStorage.setItem('engSugorokuStats', legacy); saved = legacy; } }
             if (saved) {
                 try { gameStats = JSON.parse(saved); } catch (e) { }
             }
             renderBoard();
             renderFriends();
         }
-        function saveData() { localStorage.setItem('mioriSugorokuStats', JSON.stringify(gameStats)); }
+        function saveData() { localStorage.setItem('engSugorokuStats', JSON.stringify(gameStats)); }
         // 管理用リセット関数
         function resetData() {
             if (confirm("本当にデータをリセットしますか？最初からになります。")) {
